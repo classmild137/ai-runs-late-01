@@ -37,7 +37,10 @@ def main():
     assert LINE.count(".") == 1, "entry must be one sentence"
     assert LINE.rstrip().endswith("."), "sentence must end with a period"
 
-    path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
+    if len(sys.argv) > 1:
+        path = sys.argv[1]
+    else:
+        path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE + "\n")
